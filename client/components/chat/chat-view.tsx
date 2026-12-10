@@ -9,7 +9,7 @@ import { ChatMessages } from "@/components/chat/chat-messages";
 import { ChatSidebar } from "@/components/chat/chat-sidebar";
 import { IndexingState } from "@/components/chat/indexing-state";
 import { AppShell } from "@/components/layout/app-shell";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   useChatMessages,
@@ -17,18 +17,11 @@ import {
   useCreateChatSession,
   useStreamChat,
 } from "@/hooks/use-chat";
-import { useIndexStatus, useRepository } from "@/hooks/use-repos";
+import { useRepository } from "@/hooks/use-repos";
 
 export function ChatView({ repoId }: { repoId: string }) {
   const repoQuery = useRepository(repoId);
-  const isIndexing = repoQuery.data?.indexStatus === "INDEXING";
-  const statusQuery = useIndexStatus(
-    repoId,
-    isIndexing || repoQuery.data?.indexStatus === "PENDING"
-  );
-
-  const indexStatus =
-    statusQuery.data?.indexStatus ?? repoQuery.data?.indexStatus;
+  const indexStatus = repoQuery.data?.indexStatus;
   const ready = indexStatus === "READY";
 
   const sessionsQuery = useChatSessions(repoId, ready);
@@ -88,7 +81,9 @@ export function ChatView({ repoId }: { repoId: string }) {
           <p className="text-sm text-muted-foreground">
             {(repoQuery.error as Error)?.message ?? "Repository not found"}
           </p>
-          <Button render={<Link href="/dashboard" />}>Back to dashboard</Button>
+          <Link href="/dashboard" className={buttonVariants()}>
+            Back to dashboard
+          </Link>
         </div>
       </AppShell>
     );
@@ -100,35 +95,25 @@ export function ChatView({ repoId }: { repoId: string }) {
     <AppShell
       title={repo.fullName}
       description={
-        ready
-          ? "Ask questions grounded in this repository"
-          : "Waiting for indexing to finish"
+        ready ? "Ask questions grounded in this repository" : undefined
       }
       actions={
-        <Button variant="outline" size="sm" render={<Link href="/dashboard" />}>
+        <Link href="/dashboard" className={buttonVariants({ variant: "outline", size: "sm" })}>
           <ArrowLeft data-icon="inline-start" />
           Repos
-        </Button>
+        </Link>
       }
     >
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <ChatSidebar
-          repo={{
-            ...repo,
-            indexStatus: indexStatus ?? repo.indexStatus,
-            filesProcessed:
-              statusQuery.data?.filesProcessed ?? repo.filesProcessed,
-            filesTotal: statusQuery.data?.filesTotal ?? repo.filesTotal,
-            chunkCount: statusQuery.data?.chunkCount ?? repo.chunkCount,
-            errorMessage: statusQuery.data?.errorMessage ?? repo.errorMessage,
-          }}
+          repo={repo}
           sessionId={sessionId}
           onSelectSession={setSelectedSessionId}
         />
 
         <section className="flex min-h-[70vh] min-w-0 flex-1 flex-col">
           {!ready ? (
-            <IndexingState repo={repo} status={statusQuery.data} />
+            <IndexingState repo={repo} />
           ) : (
             <>
               <ChatMessages

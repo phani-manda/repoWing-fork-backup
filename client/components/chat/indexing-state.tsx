@@ -12,22 +12,12 @@ import {
 } from "@/components/ui/empty";
 import { Progress } from "@/components/ui/progress";
 import { getRepoProgress, useStartIndexing } from "@/hooks/use-repos";
-import type { IndexStatusResponse, Repository } from "@/lib/api";
+import type { Repository } from "@/lib/api";
 
-export function IndexingState({
-  repo,
-  status,
-}: {
-  repo: Repository;
-  status?: IndexStatusResponse;
-}) {
+export function IndexingState({ repo }: { repo: Repository }) {
   const indexMutation = useStartIndexing();
-  const filesProcessed = status?.filesProcessed ?? repo.filesProcessed;
-  const filesTotal = status?.filesTotal ?? repo.filesTotal;
-  const chunkCount = status?.chunkCount ?? repo.chunkCount;
-  const progress = getRepoProgress({ filesProcessed, filesTotal });
-  const indexStatus = status?.indexStatus ?? repo.indexStatus;
-  const errorMessage = status?.errorMessage ?? repo.errorMessage;
+  const { filesProcessed, filesTotal, chunkCount, indexStatus, errorMessage } = repo;
+  const progress = getRepoProgress(repo);
 
   if (indexStatus === "FAILED") {
     return (

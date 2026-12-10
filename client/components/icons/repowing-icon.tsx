@@ -2,15 +2,15 @@ import type { SVGProps } from "react";
 
 import { cn } from "@/lib/utils";
 
-type DevPilotIconProps = SVGProps<SVGSVGElement> & {
+type RepoWingIconProps = SVGProps<SVGSVGElement> & {
   variant?: "color" | "mono";
 };
 
-export function DevPilotIcon({
+export function RepoWingIcon({
   className,
   variant = "color",
   ...props
-}: DevPilotIconProps) {
+}: RepoWingIconProps) {
   const mono = variant === "mono";
 
   return (
@@ -53,7 +53,7 @@ export function DevPilotIcon({
   );
 }
 
-export function DevPilotLogo({
+export function RepoWingLogo({
   className,
   ...props
 }: SVGProps<SVGSVGElement>) {

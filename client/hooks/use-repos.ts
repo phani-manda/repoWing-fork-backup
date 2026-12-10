@@ -50,16 +50,6 @@ export function useRepository(repoId: string) {
   });
 }
 
-export function useIndexStatus(repoId: string, enabled = false) {
-  return useQuery({
-    queryKey: queryKeys.repos.status(repoId),
-    queryFn: () => api.indexStatus(repoId),
-    enabled: Boolean(repoId) && enabled,
-    refetchInterval: (query) =>
-      query.state.data?.indexStatus === "INDEXING" ? 1500 : false,
-  });
-}
-
 export function useStartIndexing() {
   const queryClient = useQueryClient();
 
@@ -68,13 +58,10 @@ export function useStartIndexing() {
     onSuccess: (repo) => {
       queryClient.setQueryData(queryKeys.repos.detail(repo.id), repo);
       updateRepoInListCache(queryClient, repo);
-      void queryClient.invalidateQueries({
-        queryKey: queryKeys.repos.status(repo.id),
-      });
       toast.add({
         title: "Indexing started",
         description: `Indexing ${repo.fullName}…`,
-        type: "loading",
+        type: "success",
       });
     },
     onError: (error: Error) => {

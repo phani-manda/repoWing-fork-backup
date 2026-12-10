@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LogOut, Settings } from "lucide-react";
 
-import { DevPilotIcon } from "@/components/icons/devpilot-icon";
+import { RepoWingIcon } from "@/components/icons/repowing-icon";
 
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import { useCurrentUser, useLogout } from "@/hooks/use-auth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -68,11 +68,11 @@ export function AppShell({
               <SidebarMenuButton
                 size="lg"
                 render={<Link href="/dashboard" />}
-                tooltip="DevPilot"
+                tooltip="RepoWing"
               >
-                <DevPilotIcon className="size-8 rounded-[10px]" />
+                <RepoWingIcon className="size-8 rounded-[10px]" />
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-semibold">DevPilot</span>
+                  <span className="truncate font-semibold">RepoWing</span>
                   <span className="truncate text-xs text-muted-foreground">
                     Chat with your code
                   </span>
@@ -217,8 +217,8 @@ export function BrandMark({ className }: { className?: string }) {
         className
       )}
     >
-      <DevPilotIcon className="size-8 rounded-[10px]" />
-      <span className="font-heading text-[1.05rem] leading-none">DevPilot</span>
+      <RepoWingIcon className="size-8 rounded-[10px]" />
+      <span className="font-heading text-[1.05rem] leading-none">RepoWing</span>
     </div>
   );
 }
@@ -233,8 +233,8 @@ export function GhostButtonLink({
   className?: string;
 }) {
   return (
-    <Button variant="ghost" size="sm" className={className} render={<Link href={href} />}>
+    <Link href={href} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), className)}>
       {children}
-    </Button>
+    </Link>
   );
 }

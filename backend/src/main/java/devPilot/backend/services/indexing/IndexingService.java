@@ -95,13 +95,14 @@ public class IndexingService {
                         token, repo.getOwner(), repo.getName(), path);
                 List<Document> chunks = codeChunker.chunkFile(repoId.toString(), path, content);
                 batch.addAll(chunks);
-                totalChunks += chunks.size();
-                if (batch.size() >= VECTOR_BATCH_SIZE) {
-                    vectorStore.add(batch);
-                    batch.clear();
-                }
             } catch (Exception ex) {
                 log.warn("Skipping file {} in {}: {}", path, repo.getFullName(), ex.getMessage());
+            }
+
+            if (batch.size() >= VECTOR_BATCH_SIZE) {
+                vectorStore.add(batch);
+                totalChunks += batch.size();
+                batch.clear();
             }
 
             processed++;
@@ -113,6 +114,7 @@ public class IndexingService {
 
         if (!batch.isEmpty()) {
             vectorStore.add(batch);
+            totalChunks += batch.size();
         }
 
         markReady(repoId, filePaths.size(), processed, totalChunks, repo.getFullName());

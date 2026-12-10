@@ -1,0 +1,17 @@
+server.port=8080
+
+spring.datasource.url=jdbc:postgresql://localhost:5433/devpilot
+spring.datasource.username=postgres
+spring.datasource.password=postgres
+spring.jpa.hibernate.ddl-auto=update
+
+spring.security.oauth2.client.registration.github.client-id=REPLACE_WITH_GITHUB_CLIENT_ID
+spring.security.oauth2.client.registration.github.client-secret=REPLACE_WITH_GITHUB_CLIENT_SECRET
+spring.security.oauth2.client.registration.github.scope=read:user,repo
+
+# Set GROQ_API_KEY in the environment that launches the backend.
+
+app.frontend-url=http://localhost:3000
+app.cors.allowed-origins=http://localhost:3000
+app.token-encryptor-password=REPLACE_WITH_A_RANDOM_PASSWORD
+app.token-encryptor-salt=0123456789abcdef

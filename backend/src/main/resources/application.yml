@@ -1,0 +1,24 @@
+spring:
+  ai:
+    model:
+      chat: openai
+      embedding: ollama
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    openai:
+      chat:
+        base-url: https://api.groq.com/openai/v1
+        api-key: ${GROQ_API_KEY}
+        model: openai/gpt-oss-20b
+    ollama:
+      base-url: http://127.0.0.1:11434
+      embedding:
+        model: nomic-embed-text
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        table-name: vector_store_nomic
+        dimensions: 768

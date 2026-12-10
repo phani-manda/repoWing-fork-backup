@@ -18,7 +18,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * Generation step: call OpenAI via Spring AI and stream tokens to the browser over SSE.
+ * Calls the chat model and streams tokens to the browser over SSE.
  */
 @Component
 @RequiredArgsConstructor
